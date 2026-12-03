@@ -1,4 +1,14 @@
-# PolyCraft_1.0.0.25
+# Polycraft (1.0.0.25) — Local Revival & Preservation
+
+A local, playable revival of **Polycraft**, the classic 3D HTML5/WebGL action tower defense and base-building game originally developed by **Wonderstruck** on the **Turbulenz** engine (formerly available on the Chrome Web Store and `ga.me`).
+
+## About the Game
+
+In **Polycraft**, you wash ashore on a mysterious island and team up with friendly **Wildlings** to gather resources, build and upgrade defenses, craft towers and walls, and fight off waves of hostile **Ferals**. It blends real-time third-person arcade combat with strategic base building and resource management directly in the browser.
+
+## Why This Project Exists
+
+When the original Polycraft servers and online platform shut down, the game became unplayable. This project preserves and revives **Polycraft 1.0.0.25** so fans and newcomers can still experience the game locally in a modern web browser—complete with a lightweight local server that replaces the original backend save endpoints with a local `save.json` file.
 
 ## Starting the Game
 
@@ -18,13 +28,12 @@ The server starts at `http://localhost:8765` and opens the game automatically in
 
 > **Note:** Support for running the local server via **Python**, **Java**, and **.NET** (as alternatives to Node.js) is currently being worked on.
 
-### Stopping & Saving
+## Stopping & Saving
 
-Press `Ctrl + C` in the terminal to stop the server. Game progress is automatically saved to `save.json`.
+Press `Ctrl + C` in the terminal to stop the server. Your progress is automatically saved locally to `save.json` (with a browser `localStorage` fallback).
 
 ## Disclaimer
 
-This project is an unofficial preservation and revival effort for a discontinued game. I do **not** own or claim any rights to the game's assets, artwork, audio, trademarks, or original code—all copyrights and intellectual property belong to their respective original creators and rights holders.
+This project is an unofficial preservation and revival effort for a discontinued game. I do **not** own or claim any rights to the game's assets, artwork, audio, trademarks, or original code—all copyrights and intellectual property belong to their respective original creators and rights holders (Wonderstruck / Turbulenz).
 
 This repository is intended strictly for non-commercial, educational, and archival purposes. If you are a rights holder and would like any content removed or modified, please open an issue or contact me directly and it will be addressed promptly.
-
