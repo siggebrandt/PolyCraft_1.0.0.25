@@ -1,6 +1,6 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" id="ng-app" ng-csp="" ng-app="game.host">
-<head>
+  <head>
     <script src="js/lib/jquery-1.10.2.js"></script>
     <script src="js/lib/angular.js"></script>
     <script src="js/lib/angular-route.js"></script>
@@ -32,16 +32,15 @@
     <script src="js/app/currencies.js"></script>
     <script src="js/app/basket.js"></script>
 
-    <link rel="shortcut icon" href="favicon.ico"/>
-    <link rel="stylesheet" href="js/app/app.css"/>
-    <link rel="stylesheet" href="js/lib/angular-csp.css"/>
-</head>
-<body>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="stylesheet" href="js/app/app.css" />
+    <link rel="stylesheet" href="js/lib/angular-csp.css" />
+  </head>
+  <body>
     <div class="background">
-        <ng-view class="app"></ng-view>
+      <ng-view class="app"></ng-view>
     </div>
 
     <div ng-include="'/js/app/basket.partial.html'"></div>
-
-</body>
+  </body>
 </html>
