@@ -130,7 +130,7 @@
                         {
 
                             // Caclulate available space to put game in
-                            if (document.fullscreenEnabled || document.mozFullScreen || document.webkitIsFullScreen)
+                            if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || document.mozFullScreen || document.webkitIsFullScreen)
                             {
                                 canvas.width = $window.innerWidth;
                                 canvas.height = $window.innerHeight;
@@ -232,6 +232,7 @@
                     $scope.windowDimensions.height = windowElement.height();
                     $scope.$apply('windowDimensions');
                 });
+                angular.element(document).bind('fullscreenchange webkitfullscreenchange mozfullscreenchange MSFullscreenChange', resizePlayArea);
                 $scope.$watch('windowDimensions', resizePlayArea, true);
             }
         };

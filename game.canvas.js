@@ -6309,16 +6309,18 @@
             document.webkitFullscreenElement ||
             document.mozFullScreenElement ||
             document.msFullscreenElement)
-        )
-          document.webkitCancelFullScreen
-            ? document.webkitCancelFullScreen()
-            : document.cancelFullScreen
-              ? document.cancelFullScreen()
-              : document.mozCancelFullScreen
-                ? document.mozCancelFullScreen()
-                : document.msExitFullscreen
-                  ? document.msExitFullscreen()
-                  : document.exitFullscreen && document.exitFullscreen();
+        ) {
+          var g = document.exitFullscreen
+            ? document.exitFullscreen()
+            : document.webkitCancelFullScreen
+              ? document.webkitCancelFullScreen()
+              : document.cancelFullScreen
+                ? document.cancelFullScreen()
+                : document.mozCancelFullScreen
+                  ? document.mozCancelFullScreen()
+                  : document.msExitFullscreen && document.msExitFullscreen();
+          g && g.catch && g.catch(function () {});
+        }
       } else {
         if (2 === ("number" === typeof a.location ? a.location : a.keyLocation))
           f += 1;
@@ -6991,6 +6993,7 @@
     b.setEventHandlersCanvas();
     b.setEventHandlersWindow();
     b.setEventHandlersTouch();
+    b.setEventHandlersFocus();
     c = TurbulenzEngine.getSystemInfo();
     b.macosx = "Darwin" === c.osName;
     b.webkit = /WebKit/.test(navigator.userAgent);
@@ -12666,30 +12669,36 @@
       ((this.oldFullscreen = a), this.requestFullScreen(a));
   };
   ma.prototype.requestFullScreen = function (a) {
+    var b;
     a
       ? ((a = this.gl.canvas),
-        a.webkitRequestFullScreenWithKeys
-          ? a.webkitRequestFullScreenWithKeys()
-          : a.requestFullScreenWithKeys
-            ? a.requestFullScreenWithKeys()
-            : a.webkitRequestFullScreen
-              ? a.webkitRequestFullScreen(a.ALLOW_KEYBOARD_INPUT)
-              : a.mozRequestFullScreen
-                ? a.mozRequestFullScreen()
-                : a.msRequestFullscreen
-                  ? a.msRequestFullscreen()
-                  : a.requestFullScreen
-                    ? a.requestFullScreen()
-                    : a.requestFullscreen && a.requestFullscreen())
-      : document.webkitCancelFullScreen
-        ? document.webkitCancelFullScreen()
-        : document.mozCancelFullScreen
-          ? document.mozCancelFullScreen()
-          : document.msExitFullscreen
-            ? document.msExitFullscreen()
-            : document.cancelFullScreen
-              ? document.cancelFullScreen()
-              : document.exitFullscreen && document.exitFullscreen();
+        (b = a.requestFullscreen
+          ? a.requestFullscreen()
+          : a.webkitRequestFullscreen
+            ? a.webkitRequestFullscreen()
+            : a.webkitRequestFullScreenWithKeys
+              ? a.webkitRequestFullScreenWithKeys()
+              : a.requestFullScreenWithKeys
+                ? a.requestFullScreenWithKeys()
+                : a.webkitRequestFullScreen
+                  ? a.webkitRequestFullScreen(a.ALLOW_KEYBOARD_INPUT)
+                  : a.mozRequestFullScreen
+                    ? a.mozRequestFullScreen()
+                    : a.msRequestFullscreen
+                      ? a.msRequestFullscreen()
+                      : a.requestFullScreen && a.requestFullScreen()))
+      : (b = document.exitFullscreen
+          ? document.exitFullscreen()
+          : document.webkitExitFullscreen
+            ? document.webkitExitFullscreen()
+            : document.webkitCancelFullScreen
+              ? document.webkitCancelFullScreen()
+              : document.mozCancelFullScreen
+                ? document.mozCancelFullScreen()
+                : document.msExitFullscreen
+                  ? document.msExitFullscreen()
+                  : document.cancelFullScreen && document.cancelFullScreen());
+    b && b.catch && b.catch(function () {});
     return !0;
   };
   ma.prototype.createSampler = function (a) {
@@ -55536,6 +55545,17 @@
     onMouseUp: function (a) {
       this.pressedButtons[a] = !1;
       this.callUp(a);
+      this.pendingFullscreen &&
+        !this.globals.graphicsDevice.fullscreen &&
+        (this.globals.gameManager.getEventManager().notify("GoFullScreen", {}),
+        (this.globals.graphicsDevice.fullscreen = !0),
+        (this.appTimeFullscreenChanged = this.globals.appCurrentTime));
+      this.pendingMinscreen &&
+        this.globals.graphicsDevice.fullscreen &&
+        ((this.globals.graphicsDevice.fullscreen = !1),
+        (this.appTimeFullscreenChanged = this.globals.appCurrentTime));
+      this.pendingFullscreen = !1;
+      this.pendingMinscreen = !1;
     },
     onMouseDown: function (a, b, c) {
       var d = this.inputDevice;
@@ -55547,6 +55567,8 @@
           (this.dy = this.dx = 0),
           (this.justLocked = this.capturedMouse = !0))
         : this.callDown(a);
+      this.pendingFullscreen = !!this.wantsToFullscreen;
+      this.pendingMinscreen = !!this.wantsToMinscreen;
       this.wantsToFullscreen &&
         ((a = this.globals.gameManager),
         (a = a.getEventManager()),
@@ -94804,23 +94826,14 @@
             : "buttonShareFacebook",
           passive: !0,
         })));
-      a.getPlayerData().getNumberOfGamesPlayed() % 2
-        ? (this.readyToOpenOortAd = b.doButton({
-            id: "oortAd",
-            v2ScreenLocation: c.getv2RenderLocation(260, 100),
-            guiArchetype: "oortAd",
-            noActiveScale: !0,
-            noHotScale: !0,
-            passive: !0,
-          }))
-        : (this.readyToOpenTMMTAd = b.doButton({
-            id: "tmmtAd",
-            v2ScreenLocation: c.getv2RenderLocation(260, 100),
-            guiArchetype: "tmmtAd",
-            noActiveScale: !0,
-            noHotScale: !0,
-            passive: !0,
-          }));
+      this.readyToOpenTMMTAd = b.doButton({
+        id: "tmmtAd",
+        v2ScreenLocation: c.getv2RenderLocation(260, 100),
+        guiArchetype: "tmmtAd",
+        noActiveScale: !0,
+        noHotScale: !0,
+        passive: !0,
+      });
     },
     draw: function () {
       var a = this.gameManager,
