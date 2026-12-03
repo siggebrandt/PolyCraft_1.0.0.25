@@ -42,6 +42,7 @@ Press `Ctrl + C` in the terminal to stop the server. Your progress is automatica
 ## TODO
 
 - [ ] Add **Python**, **Java**, and **.NET** server alternatives so the game can be run without Node.js
+- [ ] Publish a GitHub Release for easy download
 - [ ] Fix the top-left fullscreen button on mouse click (`F` key works as a workaround)
 - [ ] Clean up dead external links on the start screen
 - [ ] Improve local save handling (add an in-game **Reset Game** button, handle empty `save.json` files cleanly, and prevent browser `localStorage` from overriding a reset save)
