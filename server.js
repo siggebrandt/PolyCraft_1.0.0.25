@@ -7,6 +7,7 @@ const { exec } = require("child_process");
 
 const PORT = process.env.PORT || 8765;
 const ROOT_DIR = __dirname;
+const GAME_DIR = path.join(ROOT_DIR, "game");
 const SAVE_FILE = path.join(ROOT_DIR, "save.json");
 
 const MIME_TYPES = {
@@ -69,7 +70,7 @@ const server = http.createServer((req, res) => {
           });
           res.end(JSON.stringify({ ok: true, data: parsed }));
           console.log(
-            `[Save] Läste sparfil (${(content.length / 1024).toFixed(1)} KB)`,
+            `[Save] Loaded save file (${(content.length / 1024).toFixed(1)} KB)`,
           );
         } else {
           res.writeHead(200, {
@@ -78,7 +79,7 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: true, data: {} }));
         }
       } catch (err) {
-        console.error("[Save] Fel vid läsning av sparfil:", err);
+        console.error("[Save] Error reading save file:", err);
         res.writeHead(500, {
           "Content-Type": "application/json; charset=utf-8",
         });
@@ -102,10 +103,10 @@ const server = http.createServer((req, res) => {
           });
           res.end(JSON.stringify({ ok: true }));
           console.log(
-            `[Save] Sparade till ${path.basename(SAVE_FILE)} (${(formatted.length / 1024).toFixed(1)} KB)`,
+            `[Save] Saved to ${path.basename(SAVE_FILE)} (${(formatted.length / 1024).toFixed(1)} KB)`,
           );
         } catch (err) {
-          console.error("[Save] Fel vid skrivning till sparfil:", err);
+          console.error("[Save] Error writing save file:", err);
           res.writeHead(500, {
             "Content-Type": "application/json; charset=utf-8",
           });
@@ -122,8 +123,8 @@ const server = http.createServer((req, res) => {
     pathname = "/index.html";
   }
 
-  const safePath = path.normalize(path.join(ROOT_DIR, pathname));
-  if (!safePath.startsWith(ROOT_DIR)) {
+  const safePath = path.normalize(path.join(GAME_DIR, pathname));
+  if (!safePath.startsWith(GAME_DIR)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
@@ -151,14 +152,14 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, "127.0.0.1", () => {
   const url = `http://localhost:${PORT}`;
   console.log("\n======================================================");
-  console.log("   🎮 POLYCRAFT LOKAL SERVER STARTAD!");
-  console.log(`   Länk i webbläsaren: ${url}`);
-  console.log(`   Sparfil:            ${SAVE_FILE}`);
+  console.log("   POLYCRAFT LOCAL SERVER STARTED!");
+  console.log(`   Browser URL: ${url}`);
+  console.log(`   Save file:   ${SAVE_FILE}`);
   console.log("======================================================\n");
-  console.log("Spelet sparar automatiskt din progress till save.json.");
-  console.log("Tryck Ctrl + C i terminalen för att avsluta.\n");
+  console.log("The game automatically saves your progress to save.json.");
+  console.log("Press Ctrl + C in the terminal to quit.\n");
 
-  // Öppna automatiskt i standardwebbläsaren
+  // Automatically open in default browser
   if (!process.env.NO_OPEN) {
     if (process.platform === "darwin") {
       exec(`open "${url}"`);
