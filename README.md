@@ -16,6 +16,8 @@ The server starts at `http://localhost:8765` and opens the game automatically in
 > - **macOS:** `Start Polycraft.command` (or run `./"Start Polycraft.command"`)
 > - **Windows:** `Start Polycraft.bat`
 
+> **Note:** Support for running the local server via **Python**, **Java**, and **.NET** (as alternatives to Node.js) is currently being worked on.
+
 ### Stopping & Saving
 
 Press `Ctrl + C` in the terminal to stop the server. Game progress is automatically saved to `save.json`.
