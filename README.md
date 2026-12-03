@@ -19,3 +19,10 @@ The server starts at `http://localhost:8765` and opens the game automatically in
 ### Stopping & Saving
 
 Press `Ctrl + C` in the terminal to stop the server. Game progress is automatically saved to `save.json`.
+
+## Disclaimer
+
+This project is an unofficial preservation and revival effort for a discontinued game. I do **not** own or claim any rights to the game's assets, artwork, audio, trademarks, or original code—all copyrights and intellectual property belong to their respective original creators and rights holders.
+
+This repository is intended strictly for non-commercial, educational, and archival purposes. If you are a rights holder and would like any content removed or modified, please open an issue or contact me directly and it will be addressed promptly.
+
