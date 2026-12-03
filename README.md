@@ -32,6 +32,14 @@ The server starts at `http://localhost:8765` and opens the game automatically in
 
 Press `Ctrl + C` in the terminal to stop the server. Your progress is automatically saved locally to `save.json` (with a browser `localStorage` fallback).
 
+## TODO
+
+- [ ] Add **Python**, **Java**, and **.NET** server alternatives so the game can be run without Node.js
+- [ ] Fix the top-left fullscreen button on mouse click (`F` key works as a workaround)
+- [ ] Clean up dead external links on the start screen
+- [ ] Improve local save handling (add an in-game **Reset Game** button, handle empty `save.json` files cleanly, and prevent browser `localStorage` from overriding a reset save)
+- [ ] Improve handling when multiple game instances are running at the same time
+
 ## Disclaimer
 
 This project is an unofficial preservation and revival effort for a discontinued game. I do **not** own or claim any rights to the game's assets, artwork, audio, trademarks, or original code—all copyrights and intellectual property belong to their respective original creators and rights holders (Wonderstruck / Turbulenz).
