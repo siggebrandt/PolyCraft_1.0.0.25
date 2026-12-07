@@ -11,11 +11,11 @@ A local, playable revival of **Polycraft**, a 3D HTML5/WebGL action tower defens
 
 ## About the Game
 
-In **Polycraft**, you wash ashore on a mysterious island and team up with friendly **Wildlings** to gather resources, build and upgrade defenses, craft towers and walls, and fight off waves of hostile **Ferals**. It blends real-time third-person arcade combat with strategic base building and resource management directly in the browser.
+In Polycraft, you wash ashore on a mysterious island and team up with friendly Wildlings to gather resources, build and upgrade defenses, craft towers and walls, and fight off waves of hostile Ferals. It blends real-time third-person arcade combat with strategic base building and resource management directly in the browser.
 
 ## Why This Project Exists
 
-When the original Polycraft servers and online platform shut down, the game became unplayable. This project preserves and revives **Polycraft 1.0.0.25** so fans and newcomers can still experience the game locally in a modern web browser—complete with a lightweight local server that replaces the original backend save endpoints with a local `save.json` file.
+When the original Polycraft servers shut down, the game became unplayable. The game was also available on Chrome Web Store before it was removed by chrome. This project preserves and revives **Polycraft 1.0.0.25** so fans and newcomers can still experience the game locally in a modern web browser—complete with a lightweight local server that replaces the original backend save endpoints with a local `save.json` file.
 
 ## Starting the Game
 
