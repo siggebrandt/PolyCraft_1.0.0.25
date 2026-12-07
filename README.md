@@ -7,7 +7,7 @@
 ![AngularJS](https://img.shields.io/badge/AngularJS-E23237?style=for-the-badge&logo=angular&logoColor=white)
 ![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)
 
-A local, playable revival of **Polycraft**, the classic 3D HTML5/WebGL action tower defense and base-building game originally developed by **Wonderstruck** on the **Turbulenz** engine (formerly available on the Chrome Web Store and `ga.me`).
+A local, playable revival of **Polycraft**, a 3D HTML5/WebGL action tower defense and base-building game originally developed by **Wonderstruck** on the [**Turbulenz** engine](https://github.com/turbulenz/turbulenz_engine) (formerly available on the Chrome Web Store and `ga.me`).
 
 ## About the Game
 
@@ -23,7 +23,7 @@ Requires **Node.js**.
 
 Run the following command in the project folder:
 
-```bash
+```
 node server.js
 ```
 
