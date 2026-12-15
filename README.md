@@ -15,28 +15,38 @@ In Polycraft, you wash ashore on a mysterious island and team up with friendly W
 
 ## Why This Project Exists
 
-After the original Polycraft servers shut down, the game became unavailable. This project preserves and revives **Polycraft 1.0.0.25** so fans and newcomers can still experience the game locally in a modern web browser—complete with a lightweight local server that replaces the original backend save endpoints with a local `save.json` file.
+After the original Polycraft servers shut down, the game became unavailable. This project preserves and revives **Polycraft 1.0.0.25** so fans and newcomers can still experience the game locally in a modern web browser, complete with a lightweight local server that replaces the original backend save endpoints with a local `save.json` file.
 
 ## Starting the Game
 
-Requires **Node.js**.
+Choose either **Node.js** or **Python 3**.
 
 ### Start from the terminal
 
-From the project folder, run:
+Open a terminal in the project folder, then run one of:
+
+**Node.js**
 
 ```bash
 node server.js
 ```
 
-The server starts at `http://localhost:8765` and opens the game automatically in your default browser (macOS and Windows).
+**Python 3**
+
+```bash
+python3 server.py
+```
+
+On Windows, run `py -3 server.py` instead.
+
+Either server starts at `http://localhost:8765` and opens the game automatically in your default browser.
 
 ### Start with a launch script
 
 - **macOS:** Double-click `Start Polycraft.command`, or run `./"Start Polycraft.command"`.
 - **Windows:** Double-click `Start Polycraft.bat`.
 
-> **Note:** Python, Java, and .NET launch alternatives are planned but are not currently available.
+The launch scripts use Node.js when it is installed; otherwise, they fall back to Python 3 (`python3` on macOS, `py -3` on Windows). To choose a server explicitly, start it from the terminal with one of the commands above.
 
 ## Stopping & Saving
 
@@ -44,9 +54,10 @@ Press `Ctrl+C` in the terminal to stop the server. Progress is saved to `save.js
 
 ## TODO
 
-- [ ] Add **Python**, **Java**, and **.NET** server alternatives so the game can be run without Node.js
+- [ ] Add **Java** and **.NET** server alternatives so the game can be run without Node.js/Python
 - [ ] Publish a GitHub Release for easy download
 - [ ] Fix the top-left fullscreen button on mouse click (`F` key works as a workaround)
+- [ ] Fix `esc` button.
 - [ ] Clean up dead external links on the start screen
 - [ ] Improve local save handling (handle empty `save.json` files cleanly, and prevent browser `localStorage` from overriding saves)
 - [ ] Improve handling when multiple game instances are running at the same time

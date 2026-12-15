@@ -5,18 +5,17 @@ echo "==========================================="
 echo "   Starting Polycraft..."
 echo "==========================================="
 
-# Find node
-NODE_BIN=$(which node 2>/dev/null)
-if [ -z "$NODE_BIN" ]; then
-    if [ -f "/opt/homebrew/bin/node" ]; then
-        NODE_BIN="/opt/homebrew/bin/node"
-    elif [ -f "/usr/local/bin/node" ]; then
-        NODE_BIN="/usr/local/bin/node"
-    else
-        echo "Could not find Node.js. Please install Node.js from https://nodejs.org/"
-        read -p "Press enter to exit..."
-        exit 1
-    fi
+if command -v node >/dev/null 2>&1; then
+    echo "Using Node.js..."
+    exec node server.js
 fi
 
-"$NODE_BIN" server.js
+if command -v python3 >/dev/null 2>&1; then
+    echo "Using Python 3..."
+    exec python3 server.py
+fi
+
+echo "Could not find Node.js or Python 3."
+echo "Install Node.js from https://nodejs.org/ or install Python 3."
+read -r -p "Press enter to exit..."
+exit 1
